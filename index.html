@@ -112,10 +112,10 @@ body.dress-on #stageWrap,body.dress-on #bar{display:none}
 .dItem.sel{outline:4px dashed #ff4f9a;outline-offset:3px;border-radius:14px}
 #dDoll{position:absolute;transform:translate(-50%,-50%);pointer-events:none;user-select:none;-webkit-user-drag:none}
 #dBar{display:flex;gap:5px;align-items:stretch;justify-content:center;padding:5px 6px calc(5px + env(safe-area-inset-bottom));background:rgba(255,255,255,.88);border-top:3px solid #ffb3d9}
-#dBar button{flex:1 1 0;min-width:0;min-height:52px;padding:3px 1px;font-size:13px;line-height:1.15;border-radius:14px}
+#dBar button{flex:1 1 0;min-width:0;min-height:52px;padding:3px 1px;font-size:11px;letter-spacing:-0.5px;white-space:nowrap;line-height:1.15;border-radius:14px}
 #dBar button .ic{display:block;font-size:21px;line-height:1.1}
 #dBar #dGo{background:#ff8fc7;color:#fff;flex:1.25 1 0}
-#dCtl{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:4;display:none;align-items:center;gap:6px;background:rgba(255,255,255,.95);border:3px solid #ffb3d9;border-radius:999px;padding:6px 12px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+#dCtl{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:900;display:none;align-items:center;gap:6px;background:rgba(255,255,255,.95);border:3px solid #ffb3d9;border-radius:999px;padding:6px 12px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 #dCtl.show{display:flex}
 #dCtl button{border-radius:999px;padding:7px 10px;font-size:16px;border-color:#ffb3d9;box-shadow:none}
 #dCtl input[type=range]{width:120px;height:34px}
@@ -809,9 +809,9 @@ function layoutDoll(){
 }
 function anchorFor(cat){
  const g=dollGeom();
- if(cat==="dress")return{x:0.5,y:(g.top+g.h*0.63)/g.r.height,w:g.w*0.98/g.r.width};
- if(cat==="shoes")return{x:0.5,y:(g.top+g.h*0.985)/g.r.height,w:g.w*0.54/g.r.width};
- if(cat==="hat")return{x:0.5,y:(g.top+g.h*0.05)/g.r.height,w:g.w*0.66/g.r.width};
+ if(cat==="dress")return{x:0.5,y:(g.top+g.h*0.72)/g.r.height,w:g.w*0.60/g.r.width};
+ if(cat==="shoes")return{x:0.5,y:(g.top+g.h*0.94)/g.r.height,w:g.w*0.36/g.r.width};
+ if(cat==="hat")return{x:0.5,y:(g.top+g.h*0.10)/g.r.height,w:g.w*0.52/g.r.width};
  return null;
 }
 function snapshot(){dUndoStack.push(JSON.stringify(dItems));if(dUndoStack.length>30)dUndoStack.shift();}
