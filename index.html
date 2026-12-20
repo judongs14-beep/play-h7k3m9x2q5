@@ -871,10 +871,7 @@ function startDrag(ev,it,el){
   if(!drag)return;
   if(drag.moved){
    dUndoStack.push(drag.before);if(dUndoStack.length>30)dUndoStack.shift();
-   const a=anchorFor(it.c),r=dRect();
-   if(a&&Math.hypot((it.x-a.x)*r.width,(it.y-a.y)*r.height)<75){
-    it.x=a.x;it.y=a.y;chime();spark(it.x,it.y);
-   }
+   // 자유 배치: 드래그 후 자석 스냅으로 강제 튕기지 않게 유지
   }
   drag=null;renderItems();
  };
