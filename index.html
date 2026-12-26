@@ -92,7 +92,8 @@ input[type=range]{width:100%;height:40px;touch-action:pan-x}
 }
 /* ---- mode toggle + dress-up ---- */
 #modeBar{display:flex;gap:8px;justify-content:center;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:rgba(255,255,255,.75)}
-#modeBar button{flex:0 1 240px;padding:9px 6px;border-radius:999px;font-size:18px;border-color:#ffb3d9}
+#modeBar button{flex:0 1 240px;padding:9px 6px;min-height:44px;border-radius:999px;font-size:18px;border-color:#ffb3d9;white-space:nowrap}
+@media (max-width:430px){#modeBar button{flex:1 1 0;min-width:0;font-size:15px;padding:9px 3px}}
 #modeBar button.on{background:#ff4f9a;border-color:#ff4f9a;color:#fff}
 #dressMode{display:none;flex:1;flex-direction:column;min-height:0}
 body.dress-on #app{height:auto;flex:0 0 auto}
@@ -136,7 +137,7 @@ body.dress-on #stageWrap,body.dress-on #bar{display:none}
 </head>
 <body>
 <div id="app">
- <div id="modeBar"><button id="modeColor" class="on">🎨 색칠</button><button id="modeDress">👗 옷입히기</button></div>
+ <div id="modeBar"><button id="modeColor" class="on">🎨 색칠</button><button id="modeDress">👗 옷입히기</button><button id="modeBook" aria-label="컬러링북 놀이 열기">🖍️ 컬러링북</button></div>
  <div id="stageWrap"><div id="board">
   <canvas id="paintCv" width="1024" height="1024"></canvas>
   <canvas id="lineCv" width="1024" height="1024"></canvas>
@@ -956,6 +957,7 @@ function setMode(dress){
 }
 $("modeColor").onclick=()=>setMode(false);
 $("modeDress").onclick=()=>setMode(true);
+$("modeBook").onclick=()=>{location.href="coloring.html";};
 window.addEventListener("resize",()=>{if(document.body.classList.contains("dress-on")){layoutDoll();renderItems();}});
 /* 완성 party + photo */
 function drawPhoto(){
